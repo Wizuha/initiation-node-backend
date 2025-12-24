@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mon Blog - Messages</title>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Mon Blog Personnel</h1>
+        <p>Partagez vos pensées avec la communauté</p>
+      </header>
+      <section class="form-section">
+        <h2>Nouveau Message</h2>
+
+        <form action="/messages" method="POST" class="message-form">
+          <div class="form-group">
+            <label for="title">title du message :</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="Entrez le title..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="content">Votre message :</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="5"
+              placeholder="Écrivez votre message ici..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="author">Votre nom :</label>
+            <input
+              type="text"
+              id="author"
+              name="author"
+              placeholder="Votre nom..."
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-submit">Publier le message</button>
+        </form>
+      </section>
+
+      <section class="messages-section">
+        <h2></h2>Messages récents (<%= messages.length %>)</h2>
+
+        <% if (messages.length === 0) { %>
+        <p class="no-messages">
+          Aucun message pour le moment. Soyez le premier à poster ! 🎉
+        </p>
+        <% } else { %> <% messages.forEach(message => { %>
+        <article class="message-card">
+          <div class="message-header">
+            <h3 class="message-title"><%= message.title %></h3>
+            <span class="message-createdAt"> <%= message.createdAt %></span>
+          </div>
+
+          <p class="message-body"><%= message.content %></p>
+
+          <div class="message-footer">
+            <span class="message-author"
+              >Par <strong><%= message.author %></strong></span
+            >
+          </div>
+        </article>
+        <% }); %> <% } %>
+      </section>
+
+      <footer class="footer">
+        <p>&copy; 2024 Mon Blog - Tous droits réservés</p>
+      </footer>
+    </div>
+  </body>
+</html>
